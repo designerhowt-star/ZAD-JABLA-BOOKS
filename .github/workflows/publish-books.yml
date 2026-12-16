@@ -26,6 +26,8 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || \
           gh release create "$TAG" --target main --title "كتب المنهاج السوري الرسمية 2026-2027" \
             --notes "182 كتاباً رسمياً من sep.edu.sy كما هي دون تعديل. البصمات في SHA256SUMS."
+      - name: Make sure the release is published, not a draft
+        run: gh release edit "$TAG" --draft=false
       - name: Reassemble, verify and upload
         run: |
           set -euo pipefail
